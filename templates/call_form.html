@@ -1,0 +1,14 @@
+<!-- templates/call_form.html -->
+{% extends "base.html" %}
+{% block content %}
+  <section class="panel">
+    <h2>Simulate Call</h2>
+    <form method="post" action="{{ url_for('call_form') }}">
+      <label>Customer ID:</label><br>
+      <input name="customer_id" type="text" value="sim_call_1"/><br/><br/>
+      <label>Question:</label><br>
+      <input name="question" type="text" style="width: 80%;" placeholder="e.g., Do you offer bridal makeup?" required/><br/><br/>
+      <button type="submit">Send Call</button>
+    </form>
+  </section>
+{% endblock %}

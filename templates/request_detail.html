@@ -1,0 +1,24 @@
+<!-- templates/request_detail.html -->
+{% extends "base.html" %}
+{% block content %}
+  <section class="panel">
+    <h2>Request Detail</h2>
+    <p><strong>Question:</strong> {{ req['question'] }}</p>
+    <p><strong>Customer:</strong> {{ req['customer_id'] }}</p>
+    <p><strong>Status:</strong> {{ req['status'] }}</p>
+    <p><strong>Created:</strong> {{ req['created_at'] }}</p>
+    {% if req.answer %}
+      <p><strong>Answer:</strong> {{ req.answer }}</p>
+    {% endif %}
+
+    {% if req['status'] == 'pending' %}
+    <form action="{{ url_for('resolve', req_id=req['id']) }}" method="post">
+      <label>Answer (what you'd tell the customer):</label><br>
+      <textarea name="answer" rows="4" cols="60" required></textarea><br/>
+      <button type="submit">Submit Answer & Resolve</button>
+    </form>
+    {% else %}
+      <p>This request is {{ req['status'] }}.</p>
+    {% endif %}
+  </section>
+{% endblock %}

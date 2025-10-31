@@ -1,0 +1,61 @@
+<!-- templates/dashboard.html -->
+{% extends "base.html" %}
+{% block content %}
+  <section class="panel">
+    <h2>Simulate a Call</h2>
+    <form action="{{ url_for('call_form') }}" method="get">
+      <button type="submit">Open Call Form</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Pending Requests</h2>
+    {% if pending_requests %}
+      <ul>
+        {% for r in pending_requests %}
+          <li>
+            <a href="{{ url_for('view_request', req_id=r['id']) }}">{{ r['question'] }}</a>
+            — created at {{ r['created_at'] }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No pending requests.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Resolved Requests (recent)</h2>
+    {% if resolved_requests %}
+      <ul>
+        {% for r in resolved_requests %}
+          <li>{{ r['question'] }} — Answer: {{ r.get('answer') }} (by {{ r.get('supervisor') }})</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No resolved requests.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Unresolved Requests (timed-out)</h2>
+    {% if unresolved_requests %}
+      <ul>
+        {% for r in unresolved_requests %}
+          <li>{{ r['question'] }} — Reason: {{ r.get('unresolved_reason') }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No unresolved requests.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Learned Answers (KB)</h2>
+    <ul>
+    {% for doc in learned %}
+      <li>{{ doc.to_dict().question }} — {{ doc.to_dict().answer }}</li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

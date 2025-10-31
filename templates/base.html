@@ -1,0 +1,21 @@
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Human-in-the-Loop Supervisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  </head>
+  <body>
+    <header>
+      <h1>Human-in-the-Loop — Supervisor Panel</h1>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <small>Demo app — simulates calls and notifications (console).</small>
+    </footer>
+  </body>
+</html>
